@@ -3,33 +3,64 @@ package apsd.interfaces.containers.base;
 // import apsd.classes.utilities.Natural;
 // import apsd.interfaces.traits.Reallocable;
 
-/** Interface: ClearableContainer che è anche Reallocable. */
-public interface ReallocableContainer<T> {
-  // Must extend ClearableContainer and Reallocable.
-  // T must have a recursive bound.
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.traits.Reallocable;
 
-  /* ************************************************************************ */
-  /* Specific member functions of ReallocableContainer                        */
-  /* ************************************************************************ */
+/**
+ * Interface: ClearableContainer che è anche Reallocable.
+ */
+public interface ReallocableContainer<T extends ReallocableContainer<T>> extends ClearableContainer<T>, Reallocable {
+    // Must extend ClearableContainer and Reallocable.
+    // T must have a recursive bound.
 
-  double GROW_FACTOR = 2.0; // Must be strictly greater than 1.
-  double SHRINK_FACTOR = 2.0; // Must be strictly greater than 1.
+    /* ************************************************************************ */
+    /* Specific member functions of ReallocableContainer                        */
+    /* ************************************************************************ */
 
-  // Capacity
-  // Grow
-  // Grow
-  // Shrink
+    double GROW_FACTOR = 2.0; // Must be strictly greater than 1.
+    double SHRINK_FACTOR = 2.0; // Must be strictly greater than 1.
 
-  /* ************************************************************************ */
-  /* Override specific member functions from Container                        */
-  /* ************************************************************************ */
+    // Capacity
+    abstract Natural Capacity();
 
-  // Size
+    // Grow
+    default void Grow(Natural dim) {
+        Realloc(Natural.Of((long) (dim.ToLong() + (GROW_FACTOR * Capacity().ToLong()))));
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from ClearableContainer               */
-  /* ************************************************************************ */
+    ;
 
-  // Clear
+    // Grow
+    default void Grow() {
+        Realloc(Natural.Of((long) (Natural.ONE.ToLong() + (GROW_FACTOR * Capacity().ToLong()))));
+    }
 
+    ;
+
+    // Shrink
+    default void Shrink() {
+        Realloc(Natural.Of((long) (Capacity().ToLong() / SHRINK_FACTOR)));
+    }
+
+    ;
+    /* ************************************************************************ */
+    /* Override specific member functions from Container                        */
+    /* ************************************************************************ */
+
+    // Size
+    @Override
+    default Natural Size() {
+        return Capacity();
+    }
+
+    ;
+    /* ************************************************************************ */
+    /* Override specific member functions from ClearableContainer               */
+    /* ************************************************************************ */
+
+    // Clear
+    @Override
+    default void Clear(){
+        //TODO
+    }
 }

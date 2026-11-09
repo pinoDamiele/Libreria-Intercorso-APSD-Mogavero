@@ -1,6 +1,6 @@
 package apsd.interfaces.traits;
 
-/** Trait: E' una funziona accumulatrice. */
+/** Trait: È una funziona accumulatrice. */
 @FunctionalInterface
 public interface Accumulator<Data, Acc> {
 

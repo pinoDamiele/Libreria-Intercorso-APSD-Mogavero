@@ -1,6 +1,6 @@
 package apsd.interfaces.traits;
 
-/** Trait: E' una funziona booleana. */
+/** Trait: È una funziona booleana. */
 @FunctionalInterface
 public interface Predicate<Data> {
 
