@@ -12,9 +12,9 @@ public interface InsertableContainer<T extends InsertableContainer<T, Data>, Dat
   // Insert
     abstract boolean Insert(Data data);
   // AllInserted
-    default boolean AllInserted(TraversableContainer<T, Data> con){
+    default boolean AllInserted(TraversableContainer<T, Data> con){ //TODO
 
-        return ; //TODO
+        return ;
     }
   // SomeInserted
 

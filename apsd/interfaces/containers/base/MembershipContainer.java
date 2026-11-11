@@ -12,5 +12,5 @@ public interface MembershipContainer<T extends MembershipContainer<T, Data>, Dat
     /* ************************************************************************ */
 
     // Exists
-    abstract boolean Exist(Data dat);
+    abstract boolean Exists(Data dat);
 }

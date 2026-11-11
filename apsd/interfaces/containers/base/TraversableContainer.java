@@ -32,28 +32,58 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
         });
         return acc.Get();
     }
+
     // FoldBackward
     default <Acc> Acc FoldBackward(Accumulator<Data, Acc> fun, Acc ini) {
         final Box<Acc> acc = new Box<>(ini);
-        if (fun != null) TraverseForward(dat -> {
+        if (fun != null) TraverseBackward(dat -> {
             acc.Set(fun.Apply(dat, acc.Get()));
             return false;
         });
         return acc.Get();
     }
+
     // Multiplicity
+    default Natural Multiplicity(Data dat) {
+        return FoldForward(
+                (cur, cnt) -> {
+                    return (cur == null && dat == null) || (cur != null && cur.equals(dat)) ? cnt.Increment() : cnt;
+                }, Natural.ZERO);
+    }
+
     // IsEqual
+    default boolean IsEqual(TraversableContainer<T, Data> con) {
+        if (con == null || !(this.Size().equals(con.Size()))) return false; //check if the size is different
+
+        return !TraverseForward(dat -> {
+            return (Multiplicity(dat).compareTo(con.Multiplicity(dat)) != 0);
+        });
+    }
 
     /* ************************************************************************ */
     /* Override specific member functions from Container                        */
     /* ************************************************************************ */
 
     // Size
+    @Override
+    default Natural Size() {
+        final MutableNatural size = MutableNatural.Of(0);
+        TraverseForward(dat -> {
+            size.Increment();
+            return false;
+        });
+        return Natural.Of(size);
+    }
 
     /* ************************************************************************ */
     /* Override specific member functions from MembershipContainer              */
     /* ************************************************************************ */
 
     // Exists
-
+    @Override
+    default boolean Exists(Data dat) {
+        return TraverseForward(val ->
+                ((val == null && dat == null) || (val != null && val.equals(dat)))
+        );
+    }
 }

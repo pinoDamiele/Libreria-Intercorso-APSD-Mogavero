@@ -25,6 +25,7 @@ public interface ReallocableContainer<T extends ReallocableContainer<T>> extends
 
     // Grow
     default void Grow(Natural dim) {
+        if (dim == null) throw new NullPointerException("The Natural provided is null, so is not valid");
         Realloc(Natural.Of((long) (dim.ToLong() + (GROW_FACTOR * Capacity().ToLong()))));
     }
 
@@ -32,7 +33,7 @@ public interface ReallocableContainer<T extends ReallocableContainer<T>> extends
 
     // Grow
     default void Grow() {
-        Realloc(Natural.Of((long) (Natural.ONE.ToLong() + (GROW_FACTOR * Capacity().ToLong()))));
+        Grow(Natural.ONE);
     }
 
     ;
@@ -60,7 +61,7 @@ public interface ReallocableContainer<T extends ReallocableContainer<T>> extends
 
     // Clear
     @Override
-    default void Clear(){
-        //TODO
+    default void Clear(){   //TODO
+
     }
 }
