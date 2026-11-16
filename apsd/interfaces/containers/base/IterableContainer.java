@@ -1,26 +1,38 @@
 package apsd.interfaces.containers.base;
 
-// import apsd.interfaces.containers.iterators.BackwardIterator;
-// import apsd.interfaces.containers.iterators.ForwardIterator;
-// import apsd.interfaces.traits.Predicate;
+import apsd.interfaces.containers.iterators.BackwardIterator;
+import apsd.interfaces.containers.iterators.ForwardIterator;
+import apsd.interfaces.traits.Predicate;
 
-/** Interface: TraversableContainer con supporto all'iterazione. */
-public interface IterableContainer<T, Data> {
-  // Must extend TraversableContainer.
-  // T must have a recursive bound.
+/**
+ * Interface: TraversableContainer con supporto all'iterazione.
+ */
+public interface IterableContainer<T extends IterableContainer<T, Data>, Data> extends TraversableContainer<T, Data> {
+    // Must extend TraversableContainer.
+    // T must have a recursive bound.
 
-  /* ************************************************************************ */
-  /* Specific member functions of IterableContainer                           */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Specific member functions of IterableContainer                           */
+    /* ************************************************************************ */
 
-  // FIterator
-  // BIterator
+    // FIterator
+    abstract ForwardIterator<Data> FIterator();
 
-  /* ************************************************************************ */
-  /* Override specific member functions from TraversableContainer             */
-  /* ************************************************************************ */
+    // BIterator
+    abstract BackwardIterator<Data> BIterator();
 
-  // TraverseForward
-  // TraverseBackward
+    /* ************************************************************************ */
+    /* Override specific member functions from TraversableContainer             */
+    /* ************************************************************************ */
 
+    // TraverseForward
+    @Override
+    default boolean TraverseForward(Predicate<Data> func){
+        return FIterator().ForEachForward(func);
+    }
+    // TraverseBackward
+    @Override
+    default boolean TraverseBackward(Predicate<Data> func){
+        return BIterator().ForEachBackward(func);
+    }
 }

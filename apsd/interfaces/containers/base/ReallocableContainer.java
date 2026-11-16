@@ -1,8 +1,5 @@
 package apsd.interfaces.containers.base;
 
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.traits.Reallocable;
-
 import apsd.classes.utilities.Natural;
 import apsd.interfaces.traits.Reallocable;
 
@@ -29,21 +26,19 @@ public interface ReallocableContainer<T extends ReallocableContainer<T>> extends
         Realloc(Natural.Of((long) (dim.ToLong() + (GROW_FACTOR * Capacity().ToLong()))));
     }
 
-    ;
 
     // Grow
     default void Grow() {
         Grow(Natural.ONE);
     }
 
-    ;
 
     // Shrink
     default void Shrink() {
         Realloc(Natural.Of((long) (Capacity().ToLong() / SHRINK_FACTOR)));
     }
 
-    ;
+
     /* ************************************************************************ */
     /* Override specific member functions from Container                        */
     /* ************************************************************************ */
@@ -54,14 +49,14 @@ public interface ReallocableContainer<T extends ReallocableContainer<T>> extends
         return Capacity();
     }
 
-    ;
+
     /* ************************************************************************ */
     /* Override specific member functions from ClearableContainer               */
     /* ************************************************************************ */
 
     // Clear
     @Override
-    default void Clear(){   //TODO
-
+    default void Clear() {
+        Realloc(Natural.ZERO);
     }
 }

@@ -53,7 +53,7 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
 
     // IsEqual
     default boolean IsEqual(TraversableContainer<T, Data> con) {
-        if (con == null || !(this.Size().equals(con.Size()))) return false; //check if the size is different
+        if (con == null || !(this.Size().equals(con.Size()))) return false;
 
         return !TraverseForward(dat -> {
             return (Multiplicity(dat).compareTo(con.Multiplicity(dat)) != 0);
