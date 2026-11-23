@@ -48,13 +48,13 @@ public interface Sequence<T extends Sequence<T, Data>, Data> extends IterableCon
 
     // IsInBound
     default boolean IsInBound(Natural num) {
-        return num != null && num.compareTo(Size()) <= 0;
+        return num != null && num.compareTo(Size()) < 0;
     }
 
     // ExcIfOutOfBound
     default long ExcIfOutOfBound(Natural num) {
         if (!IsInBound(num)) {
-            throw new IndexOutOfBoundsException("Index out bounds of the sequence");
+            throw new IndexOutOfBoundsException("Index out of bounds of the sequence");
         } else {
             return num.ToLong();
         }
