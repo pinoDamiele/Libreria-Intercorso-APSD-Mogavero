@@ -1,22 +1,29 @@
 package apsd.interfaces.containers.collections;
 
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.sequences.RemovableAtSequence;
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.sequences.RemovableAtSequence;
 
-public interface Chain<T, Data> {
-  // Must extend Collection and RemovableAtSequence.
-  // T must have a recursive bound.
+public interface Chain<T extends Chain<T, Data>, Data> extends Collection<T, Data>, RemovableAtSequence<T, Data> {
+    // Must extend Collection and RemovableAtSequence.
+    // T must have a recursive bound.
 
-  /* ************************************************************************ */
-  /* Override specific member functions from RemovableContainer               */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Override specific member functions from RemovableContainer               */
+    /* ************************************************************************ */
 
-  // Remove
+    // Remove
+    @Override
+    default boolean Remove(Data dat) {
+        return dat != null && RemovableAtSequence.super.Remove(dat);
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from Sequence                         */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Override specific member functions from Sequence                         */
+    /* ************************************************************************ */
 
-  // Search
-
+    // Search
+    @Override
+    default Natural Search(Data dat) {
+        return (dat != null) ? RemovableAtSequence.super.Search(dat) : null;
+    }
 }
