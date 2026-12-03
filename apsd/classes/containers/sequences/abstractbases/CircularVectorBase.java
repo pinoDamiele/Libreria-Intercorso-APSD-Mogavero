@@ -1,51 +1,67 @@
 package apsd.classes.containers.sequences.abstractbases;
 
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.base.TraversableContainer;
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.base.TraversableContainer;
 
-/** Object: Abstract (static) circular vector base implementation. */
-abstract public class CircularVectorBase<T, Data> {
-  // Must extend VectorBase.
-  // T must have a recursive bound.
+/**
+ * Object: Abstract (static) circular vector base implementation.
+ */
+abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, Data> extends VectorBase<T, Data> {
+    // Must extend VectorBase.
+    // T must have a recursive bound.
 
-  /* ************************************************************************ */
-  /* Fields and constructors                                                  */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Fields and constructors                                                  */
+    /* ************************************************************************ */
 
-  // protected long start = 0L;
-  // CircularVectorBase()
-  // CircularVectorBase(Natural inisize)
-  // CircularVectorBase(TraversableContainer<?, Data> con)
+    // protected long start = 0L;
+    protected long start = 0L;
 
-  /* ************************************************************************ */
-  /* Specific member functions of CircularVectorBase                          */
-  /* ************************************************************************ */
+    // CircularVectorBase()
+    public CircularVectorBase() {
+        super();
+    }
 
-  // ArrayAlloc
+    // CircularVectorBase(Natural inisize)
+    public CircularVectorBase(Natural inisize){
+        super(inisize);
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from ReallocableContainer             */
-  /* ************************************************************************ */
+    // CircularVectorBase(TraversableContainer<?, Data> con)
+    public CircularVectorBase(TraversableContainer<?, Data> con){
+        super(con);
+    }
 
-  // Realloc
+    /* ************************************************************************ */
+    /* Specific member functions of CircularVectorBase                          */
+    /* ************************************************************************ */
 
-  /* ************************************************************************ */
-  /* Override specific member functions from Sequence                         */
-  /* ************************************************************************ */
+    // ArrayAlloc
 
-  // GetAt
 
-  /* ************************************************************************ */
-  /* Override specific member functions from MutableSequence                  */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Override specific member functions from ReallocableContainer             */
+    /* ************************************************************************ */
 
-  // SetAt
+    // Realloc
 
-  /* ************************************************************************ */
-  /* Specific member functions of Vector                                      */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Override specific member functions from Sequence                         */
+    /* ************************************************************************ */
 
-  // ShiftLeft
-  // ShiftRight
+    // GetAt
+
+    /* ************************************************************************ */
+    /* Override specific member functions from MutableSequence                  */
+    /* ************************************************************************ */
+
+    // SetAt
+
+    /* ************************************************************************ */
+    /* Specific member functions of Vector                                      */
+    /* ************************************************************************ */
+
+    // ShiftLeft
+    // ShiftRight
 
 }

@@ -31,7 +31,7 @@ public interface Vector<T extends Vector<T, Data>, Data> extends ReallocableCont
                 for (; rdr < lend; rdr++, wrt++) {
                     SetAt(GetAt(Natural.Of(rdr)), Natural.Of(wrt));
                 }
-                for (; wrt < lsrt; wrt++) {
+                for (; wrt < lend; wrt++) {
                     SetAt(null, Natural.Of(wrt));
                 }
             }
@@ -72,7 +72,7 @@ public interface Vector<T extends Vector<T, Data>, Data> extends ReallocableCont
                 long lsrt = srt.ToLong();
                 long lend = end.ToLong();
                 long lnum = num.ToLong();
-                long lsize = size.ToLong() - 1;
+                long lsize = size.ToLong();
 
                 long wrt = lend + lnum - 1;
 
@@ -118,7 +118,7 @@ public interface Vector<T extends Vector<T, Data>, Data> extends ReallocableCont
     // Size
     @Override
     default Natural Size() {
-        return MutableSequence.super.Size();
+        return ReallocableContainer.super.Size();
     }
 
     /* ************************************************************************ */

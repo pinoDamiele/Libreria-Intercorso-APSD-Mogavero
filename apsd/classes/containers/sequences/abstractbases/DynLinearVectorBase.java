@@ -1,53 +1,109 @@
 package apsd.classes.containers.sequences.abstractbases;
 
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.base.TraversableContainer;
-// import apsd.interfaces.containers.sequences.DynVector;
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.base.TraversableContainer;
+import apsd.interfaces.containers.sequences.DynVector;
 
-/** Object: Abstract dynamic linear vector base implementation. */
-abstract public class DynLinearVectorBase<T, Data> {
-  // Must extend LinearVectorBase.
-  // Must implement DynVector.
-  // T must have a recursive bound.
+/**
+ * Object: Abstract dynamic linear vector base implementation.
+ */
+abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>, Data> extends LinearVectorBase<T, Data> implements DynVector<T, Data> {
+    // Must extend LinearVectorBase.
+    // Must implement DynVector.
+    // T must have a recursive bound.
 
-  /* ************************************************************************ */
-  /* Fields and constructors                                                  */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Fields and constructors                                                  */
+    /* ************************************************************************ */
 
-  // protected long size = 0L;
-  // DynLinearVectorBase()
-  // DynLinearVectorBase(Natural inicapacity)
-  // DynLinearVectorBase(TraversableContainer<?, Data> con)
+    // protected long size = 0L;
+    protected long size = 0L;
 
-  /* ************************************************************************ */
-  /* Specific member functions of DynLinearVectorBase                         */
-  /* ************************************************************************ */
+    // DynLinearVectorBase()
+    public DynLinearVectorBase() {
+        super();
+    }
 
-  // ArrayAlloc
+    // DynLinearVectorBase(Natural inicapacity)
+    public DynLinearVectorBase(Natural inicapacity) {
+        super(inicapacity);
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from Container                        */
-  /* ************************************************************************ */
+    // DynLinearVectorBase(TraversableContainer<?, Data> con)
+    public DynLinearVectorBase(TraversableContainer<?, Data> con) {
+        super(con);
+        size = Size().ToLong();
+    }
 
-  // Size
 
-  /* ************************************************************************ */
-  /* Override specific member functions from ClearableContainer               */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Specific member functions of DynLinearVectorBase                         */
+    /* ************************************************************************ */
 
-  // Clear
+    // ArrayAlloc
+    @Override
+    protected void ArrayAlloc(Natural dim) {
+        super.ArrayAlloc(dim);
+        size = 0L;
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from ReallocableContainer             */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Override specific member functions from Container                        */
+    /* ************************************************************************ */
 
-  // Realloc
+    // Size
+    @Override
+    public Natural Size() {
+        return Natural.Of(size);
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from ResizableContainer               */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Override specific member functions from ClearableContainer               */
+    /* ************************************************************************ */
 
-  // Expand
-  // Reduce
+    // Clear
+    @Override
+    public void Clear() {
+        super.Clear();
+    }
 
+    /* ************************************************************************ */
+    /* Override specific member functions from ReallocableContainer             */
+    /* ************************************************************************ */
+
+    // Realloc
+    @Override
+    public void Realloc(Natural newsize) {
+        if (newsize == null) throw new NullPointerException("Containers can't be null");
+
+        Data tmp[] = arr;
+        int tmpsize = (int) size;
+        ArrayAlloc(newsize);
+        int min = Math.min(tmpsize, tmp.length);
+
+        System.arraycopy(tmp, 0, arr, 0, min);
+
+        size = min;
+    }
+
+    /* ************************************************************************ */
+    /* Override specific member functions from ResizableContainer               */
+    /* ************************************************************************ */
+
+    // Expand
+    @Override
+    public void Expand(Natural num) {
+        Grow(num);
+    }
+
+    // Reduce
+    @Override
+    public void Reduce(Natural num) {
+        if (num == null) throw new NullPointerException("Containers can't be null");
+        long lnum = num.ToLong();
+
+        if (lnum < size) size -= lnum;
+
+        Shrink();
+    }
 }

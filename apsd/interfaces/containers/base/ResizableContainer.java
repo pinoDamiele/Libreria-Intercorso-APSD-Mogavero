@@ -52,7 +52,7 @@ public interface ResizableContainer<T extends ResizableContainer<T>> extends Rea
     // Shrink
     @Override
     default void Shrink() {
-        if ((Size().ToLong() * SHRINK_FACTOR * THRESHOLD_FACTOR) > Capacity().ToLong()) {
+        if ((Size().ToLong() * SHRINK_FACTOR * THRESHOLD_FACTOR) <= Capacity().ToLong()) {
             ReallocableContainer.super.Shrink();
         }
     }

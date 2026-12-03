@@ -8,7 +8,7 @@ public interface Chain<T extends Chain<T, Data>, Data> extends Collection<T, Dat
     // T must have a recursive bound.
 
     /* ************************************************************************ */
-    /* Override specific member functions from RemovableContainer               */
+    /* Override specific member functions from RemovableContainer */
     /* ************************************************************************ */
 
     // Remove
@@ -18,7 +18,7 @@ public interface Chain<T extends Chain<T, Data>, Data> extends Collection<T, Dat
     }
 
     /* ************************************************************************ */
-    /* Override specific member functions from Sequence                         */
+    /* Override specific member functions from Sequence */
     /* ************************************************************************ */
 
     // Search
