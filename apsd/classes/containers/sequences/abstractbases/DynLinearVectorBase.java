@@ -94,6 +94,7 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
     @Override
     public void Expand(Natural num) {
         Grow(num);
+        size += num.ToLong();
     }
 
     // Reduce
@@ -102,7 +103,8 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
         if (num == null) throw new NullPointerException("Containers can't be null");
         long lnum = num.ToLong();
 
-        if (lnum < size) size -= lnum;
+        if (lnum > size) throw new ArithmeticException("Size can't be negative");
+        size -= lnum;
 
         Shrink();
     }

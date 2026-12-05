@@ -26,6 +26,7 @@ public interface Vector<T extends Vector<T, Data>, Data> extends ReallocableCont
 
                 long wrt = lsrt - lnum;
                 if (wrt < 0) wrt = 0;
+                
                 long rdr = wrt + lnum;
 
                 for (; rdr < lend; rdr++, wrt++) {
@@ -75,8 +76,8 @@ public interface Vector<T extends Vector<T, Data>, Data> extends ReallocableCont
                 long lsize = size.ToLong();
 
                 long wrt = lend + lnum - 1;
-
                 if (wrt > lsize) wrt = lsize - 1;
+                
                 long rdr = wrt - lnum;
 
                 for (; rdr >= lsrt; rdr--, wrt--) {
@@ -94,7 +95,7 @@ public interface Vector<T extends Vector<T, Data>, Data> extends ReallocableCont
     }
 
     default void ShiftRight(Natural pos) {
-        ShiftRight(pos, Natural.ONE);
+            ShiftRight(pos, Natural.ONE);
     }
 
     // ShiftFirstRight
