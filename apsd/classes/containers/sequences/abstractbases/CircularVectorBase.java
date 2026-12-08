@@ -107,8 +107,8 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
 
             for (long i = 0; i < count; i++) {
                 arr[(int) wrt] = arr[(int) rdr];
-                rdr = (rdr + 1) % arr.length;
-                wrt = (wrt + 1) % arr.length;
+                rdr = (rdr - 1) % arr.length;
+                wrt = (wrt - 1) % arr.length;
             }
 
             start = newstart;

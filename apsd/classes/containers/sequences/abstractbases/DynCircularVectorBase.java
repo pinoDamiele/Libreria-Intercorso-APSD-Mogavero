@@ -83,8 +83,9 @@ abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T, D
         int min = Math.min(arr.length, tmpsize);
 
         for (int i = 0; i < min; i++) {
-            arr[i] = tmp[(int) ((tmpstart + i) % tmp.length)];
+            arr[i] = tmp[(int) ((tmpstart + i) % tmp.length)];  
         }
+        size = min;
     }
 
     /* ************************************************************************ */

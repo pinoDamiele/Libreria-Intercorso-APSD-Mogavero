@@ -32,7 +32,8 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
     // DynLinearVectorBase(TraversableContainer<?, Data> con)
     public DynLinearVectorBase(TraversableContainer<?, Data> con) {
         super(con);
-        size = Size().ToLong();
+        if (con != null)
+            size = con.Size().ToLong();
     }
 
 
@@ -79,7 +80,7 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
         Data tmp[] = arr;
         int tmpsize = (int) size;
         ArrayAlloc(newsize);
-        int min = Math.min(tmpsize, tmp.length);
+        int min = Math.min(arr.length, tmpsize);
 
         System.arraycopy(tmp, 0, arr, 0, min);
 

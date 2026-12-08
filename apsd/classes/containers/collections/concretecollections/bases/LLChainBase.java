@@ -315,7 +315,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
         T sub = Empty();
 
-        if (lfrom < lto) {
+        if (lfrom <= lto) {
             Box<Long> curIdx = new Box<>(0L);
             TraverseForward(dat -> {
                 long i = curIdx.Get();

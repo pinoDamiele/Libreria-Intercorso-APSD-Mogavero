@@ -21,12 +21,12 @@ abstract public class LinearVectorBase<T extends LinearVectorBase<T, Data>, Data
 
     // LinearVectorBase(Natural inisize)
     public LinearVectorBase(Natural inisize) {
-        super();
+        super(inisize);
     }
 
     // LinearVectorBase(TraversableContainer<?, Data> con)
     public LinearVectorBase(TraversableContainer<?, Data> con) {
-        super();
+        super(con);
     }
 
 

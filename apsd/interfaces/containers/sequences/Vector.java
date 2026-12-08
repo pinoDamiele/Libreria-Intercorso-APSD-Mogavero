@@ -76,7 +76,7 @@ public interface Vector<T extends Vector<T, Data>, Data> extends ReallocableCont
                 long lsize = size.ToLong();
 
                 long wrt = lend + lnum - 1;
-                if (wrt > lsize) wrt = lsize - 1;
+                if (wrt >= lsize) wrt = lsize - 1;
                 
                 long rdr = wrt - lnum;
 
