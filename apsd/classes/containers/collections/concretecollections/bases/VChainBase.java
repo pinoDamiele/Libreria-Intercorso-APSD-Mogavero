@@ -1,64 +1,139 @@
 package apsd.classes.containers.collections.concretecollections.bases;
 
-// import apsd.classes.containers.sequences.DynCircularVector;
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.base.TraversableContainer;
-// import apsd.interfaces.containers.collections.Chain;
-// import apsd.interfaces.containers.iterators.BackwardIterator;
-// import apsd.interfaces.containers.iterators.ForwardIterator;
-// import apsd.interfaces.containers.iterators.MutableForwardIterator;
-// import apsd.interfaces.containers.sequences.DynVector;
-// import apsd.interfaces.traits.Predicate;
+import apsd.classes.containers.sequences.DynCircularVector;
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.base.TraversableContainer;
+import apsd.interfaces.containers.collections.Chain;
+import apsd.interfaces.containers.iterators.BackwardIterator;
+import apsd.interfaces.containers.iterators.ForwardIterator;
+import apsd.interfaces.containers.iterators.MutableForwardIterator;
+import apsd.interfaces.containers.sequences.DynVector;
+import apsd.interfaces.containers.sequences.Sequence;
+import apsd.interfaces.traits.Predicate;
 
 /** Object: Abstract list base implementation on (dynamic circular) vector. */
-abstract public class VChainBase<T, Data> {
-  // Must implement Chain.
-  // T must have a recursive bound.
+abstract public class VChainBase<T extends VChainBase<T, Data>, Data> implements Chain<T, Data> {
+    // Must implement Chain.
+    // T must have a recursive bound.
 
-  /* ************************************************************************ */
-  /* Fields and constructors                                                  */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Fields and constructors */
+    /* ************************************************************************ */
 
-  // protected DynVector<?, Data> vec = new DynCircularVector<>();
-  // VChainBase()
-  // VChainBase(TraversableContainer<?, Data> con)
+    // protected DynVector<?, Data> vec = new DynCircularVector<>();
+    protected DynVector<?, Data> vec = new DynCircularVector<>();
 
-  /* ************************************************************************ */
-  /* Override specific member functions from Container                        */
-  /* ************************************************************************ */
+    // VChainBase()
+    protected VChainBase() {
+    }
 
-  // Size
+    // VChainBase(TraversableContainer<?, Data> con)
+    protected VChainBase(TraversableContainer<?, Data> con) {
+        vec.AllInserted(con);
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from ClearableContainer               */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Override specific member functions from Container */
+    /* ************************************************************************ */
 
-  // Clear
+    // Size
+    @Override
+    public Natural Size() {
+        return vec.Size();
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from IterableContainer                */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Override specific member functions from ClearableContainer */
+    /* ************************************************************************ */
 
-  // FIterator
-  // BIterator
+    // Clear
+    @Override
+    public void Clear() {
+        vec.Clear();
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from Sequence                         */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Override specific member functions from IterableContainer */
+    /* ************************************************************************ */
 
-  // GetAt
-  // SubSequence
+    // FIterator
+    @Override
+    public ForwardIterator<Data> FIterator() {
+        return vec.FIterator();
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from RemovableAtSequence              */
-  /* ************************************************************************ */
+    // BIterator
+    @Override
+    public BackwardIterator<Data> BIterator() {
+        return vec.BIterator();
+    }
+    /* ************************************************************************ */
+    /* Override specific member functions from Sequence */
+    /* ************************************************************************ */
 
-  // AtNRemove
+    // GetAt
+    @Override
+    public Data GetAt(Natural pos) {
+        return vec.GetAt(pos);
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from Collection                       */
-  /* ************************************************************************ */
+    // SubSequence
+    @Override
+    public T SubSequence(Natural from, Natural to) {
+        T sub = Empty();
+        sub.vec = vec.SubSequence(from, to);
+        return sub;
+    }
 
-  // Filter
+    /* ************************************************************************ */
+    /* Override specific member functions from RemovableAtSequence */
+    /* ************************************************************************ */
 
+    // AtNRemove
+    @Override
+    public Data AtNRemove(Natural pos) {
+        return vec.AtNRemove(pos);
+    }
+
+    /* ************************************************************************ */
+    /* Override specific member functions from Collection */
+    /* ************************************************************************ */
+
+    // Filter
+    @Override
+    public boolean Filter(Predicate<Data> pred) {
+        if (pred == null)
+            return false;
+
+        int nulls = 0;
+        MutableForwardIterator<Data> wrt = vec.FIterator();
+
+        while (wrt.IsValid()) {
+            if (!pred.Apply(wrt.GetCurrent())) {
+                wrt.SetCurrent(null);
+                nulls++;
+            }
+            wrt.Next();
+        }
+
+        if (nulls != 0) {
+            wrt.Reset();
+            MutableForwardIterator<Data> rdr = vec.FIterator();
+
+            while (rdr.IsValid()) {
+                Data curr = rdr.GetCurrent();
+                if (curr != null) {
+                    rdr.SetCurrent(null);
+                    wrt.SetCurrent(curr);
+                    wrt.Next();
+                }
+                rdr.Next();
+            }
+
+            vec.Reduce(Natural.Of(nulls));
+            return true;
+        }
+
+        return false;
+    }
 }

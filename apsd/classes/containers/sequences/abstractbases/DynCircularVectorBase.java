@@ -5,7 +5,8 @@ import apsd.interfaces.containers.base.TraversableContainer;
 import apsd.interfaces.containers.sequences.DynVector;
 
 /** Object: Abstract dynamic circular vector base implementation. */
-abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T, Data>, Data> extends CircularVectorBase<T, Data> implements DynVector<T, Data> {
+abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T, Data>, Data>
+        extends CircularVectorBase<T, Data> implements DynVector<T, Data> {
     // Must extend CircularVectorBase.
     // Must implement DynVector.
     // T must have a recursive bound.
@@ -30,7 +31,8 @@ abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T, D
     // DynCircularVectorBase(TraversableContainer<?, Data> con)
     protected DynCircularVectorBase(TraversableContainer<?, Data> con) {
         super(con);
-        size = con.Size().ToLong();
+        if (con != null)
+            size = con.Size().ToLong();
     }
 
     /* ************************************************************************ */
@@ -71,7 +73,8 @@ abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T, D
     // Realloc
     @Override
     public void Realloc(Natural newsize) {
-        if (newsize == null) throw new NullPointerException("Containers can't be null");
+        if (newsize == null)
+            throw new NullPointerException("Containers can't be null");
 
         Data tmp[] = arr;
         long tmpstart = start;
@@ -98,10 +101,12 @@ abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T, D
     // Reduce
     @Override
     public void Reduce(Natural num) {
-        if (num == null) throw new NullPointerException("Containers can't be null");
+        if (num == null)
+            throw new NullPointerException("Containers can't be null");
         long lnum = num.ToLong();
 
-        if (lnum > size) throw new ArithmeticException("Size can't be negative");
+        if (lnum > size)
+            throw new ArithmeticException("Size can't be negative");
         size -= lnum;
 
         Shrink();

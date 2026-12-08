@@ -23,7 +23,7 @@ public class CircularVector<Data> extends CircularVectorBase<CircularVector<Data
     }
 
     // CircularVector(TraversableContainer<?, Data> con)
-    public CircularVector(TraversableContainer<CircularVector<Data>, Data> con) {
+    public CircularVector(TraversableContainer<?, Data> con) {
         super(con);
     }
 
