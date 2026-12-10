@@ -99,5 +99,4 @@ public class WQueue<Data> implements Queue<WQueue<Data>, Data> {
     public void Enqueue(Data dat) {
         lst.InsertLast(dat);
     }
-
 }

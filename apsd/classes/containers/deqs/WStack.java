@@ -121,5 +121,4 @@ public class WStack<Data> implements Stack<WStack<Data>, Data> {
     public void Push(Data dat) {
         lst.InsertFirst(dat);
     }
-
 }
