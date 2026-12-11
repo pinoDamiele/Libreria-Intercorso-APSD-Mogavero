@@ -53,7 +53,7 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Resizable
     // SubSequence
     @Override
     default T SubSequence(Natural from, Natural to) {
-        return Vector.super.SubSequence(from, to);
+        return InsertableAtSequence.super.SubSequence(from, to);
     }
 
 }

@@ -62,6 +62,7 @@ public interface Sequence<T extends Sequence<T, Data>, Data> extends IterableCon
 
     // IsEqual
     default boolean IsEqual(Sequence<?, Data> seq) {
+        if (seq == null) return false;
         if (this == seq) return true;
 
         ForwardIterator<Data> itr1 = FIterator();

@@ -83,7 +83,7 @@ public class VSortedChain<Data extends Comparable<? super Data>> extends VChainB
         Natural succ = SearchSuccessor(dat);
 
         long start = (pred == null) ? 0L : pred.ToLong() + 1L;
-        long end = (pred == null) ? Size().ToLong() : succ.ToLong();
+        long end = (succ == null) ? Size().ToLong() : succ.ToLong();
         long count = end - start;
 
         if (count > 0L) {
