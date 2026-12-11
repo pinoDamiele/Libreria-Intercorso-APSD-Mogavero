@@ -125,7 +125,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
         @Override
         public Box<LLNode<Data>> GetCurrent() {
             if (!IsValid())
-                throw new NullPointerException("Puntatore a null");
+                throw new NullPointerException("Pointers can't be null");
 
             return arr.GetAt(Natural.Of(cur));
         }
@@ -133,7 +133,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
         @Override
         public Box<LLNode<Data>> DataNPrev() {
             if (!IsValid())
-                throw new NullPointerException("Puntatore a null");
+                throw new NullPointerException("Pointers can't be null");
             return arr.GetAt(Natural.Of(cur--));
         }
     }

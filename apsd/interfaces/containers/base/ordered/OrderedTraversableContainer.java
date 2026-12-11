@@ -17,12 +17,12 @@ public interface OrderedTraversableContainer<T extends OrderedTraversableContain
     @Override
     default Data Min() {
         return FoldForward((dat, min) -> {
-            if (dat == null) {
+            if (dat == null)
                 return min;
-            }
-            if (min == null || dat.compareTo(min) < 0) {
+
+            if (min == null || dat.compareTo(min) < 0)
                 return dat;
-            }
+
             return min;
         }, null);
     }
@@ -31,12 +31,12 @@ public interface OrderedTraversableContainer<T extends OrderedTraversableContain
     @Override
     default Data Max() {
         return FoldForward((dat, max) -> {
-            if (dat == null) {
+            if (dat == null)
                 return max;
-            }
-            if (max == null || dat.compareTo(max) > 0) {
+
+            if (max == null || dat.compareTo(max) > 0)
                 return dat;
-            }
+
             return max;
         }, null);
     }
@@ -44,9 +44,9 @@ public interface OrderedTraversableContainer<T extends OrderedTraversableContain
     // Predecessor
     @Override
     default Data Predecessor(Data dat) {
-        if (dat == null) {
+        if (dat == null)
             return null;
-        }
+
         return FoldForward((cur, pred) -> {
             if (cur != null && cur.compareTo(dat) < 0) {
                 if (pred == null || cur.compareTo(pred) > 0) {
@@ -60,9 +60,9 @@ public interface OrderedTraversableContainer<T extends OrderedTraversableContain
     // Successor
     @Override
     default Data Successor(Data dat) {
-        if (dat == null) {
+        if (dat == null)
             return null;
-        }
+
         return FoldForward((cur, succ) -> {
             if (cur != null && cur.compareTo(dat) > 0) {
                 if (succ == null || cur.compareTo(succ) < 0) {
