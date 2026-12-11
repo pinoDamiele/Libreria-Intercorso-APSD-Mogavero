@@ -39,10 +39,7 @@ public interface SortedSequence<T extends SortedSequence<T, Data>, Data extends 
     // Max
     @Override
     default Data Max() {
-        if (IsEmpty())
-            return null;
-        else
-            return GetFirst();
+        return IsEmpty() ? null : GetLast();
     }
 
     // Predecessor

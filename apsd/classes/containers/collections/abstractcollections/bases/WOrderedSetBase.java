@@ -136,5 +136,4 @@ abstract public class WOrderedSetBase<T extends WOrderedSetBase<T, Data, Chn>, D
         }
         return null;
     }
-
 }

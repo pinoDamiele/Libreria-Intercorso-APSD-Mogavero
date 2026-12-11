@@ -46,11 +46,10 @@ public class VSortedChain<Data extends Comparable<? super Data>> extends VChainB
         if (dat == null)
             return false;
 
-        Natural pred = SearchPredecessor(dat);
-        if (pred == null)
-            pred = Natural.ZERO;
-
-        vec.InsertAt(dat, pred.Increment());
+        Natural pos = SearchPredecessor(dat);
+        pos = (pos == null) ? Natural.ZERO : pos.Increment();
+        vec.InsertAt(dat, pos);
+        
         return true;
     }
 
