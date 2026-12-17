@@ -37,7 +37,7 @@ abstract public class LinearVectorBase<T extends LinearVectorBase<T, Data>, Data
     // Realloc
     @Override
     public void Realloc(Natural newsize) {
-        if (newsize == null) throw new NullPointerException("Containers can't be null");
+        if (newsize == null) throw new NullPointerException("Naturals can't be null");
 
         Data tmp[] = arr;
         ArrayAlloc(newsize);

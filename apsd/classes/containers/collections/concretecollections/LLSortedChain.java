@@ -148,10 +148,10 @@ public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChai
             return false;
         LLNode<Data> pred = PredFind(dat);
         Box<LLNode<Data>> cur = (pred == null ? headref : pred.GetNext());
-        LLNode<Data> newNode = new LLNode<>(dat, cur.Get());
-        cur.Set(newNode);
+        LLNode<Data> newnode = new LLNode<>(dat, cur.Get());
+        cur.Set(newnode);
         if (tailref.Get() == pred) {
-            tailref.Set(newNode);
+            tailref.Set(newnode);
         }
         size.Increment();
         return true;
@@ -162,6 +162,7 @@ public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChai
     /* ************************************************************************ */
 
     // Remove
+    @Override
     public boolean Remove(Data dat) {
         if (dat == null)
             return false;
@@ -363,7 +364,7 @@ public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChai
         if (tailref.Get() == node) {
             tailref.Set(pred);
         }
-        
+
         size.Decrement();
         return node.Get();
     }
@@ -373,6 +374,7 @@ public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChai
     /* ************************************************************************ */
 
     // InsertIfAbsent
+    @Override
     public boolean InsertIfAbsent(Data dat) {
         if (dat == null)
             return false;
@@ -383,10 +385,10 @@ public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChai
         if (node != null && node.Get().equals(dat))
             return false;
 
-        LLNode<Data> newNode = new LLNode<>(dat, node);
-        cur.Set(newNode);
+        LLNode<Data> newnode = new LLNode<>(dat, node);
+        cur.Set(newnode);
         if (tailref.Get() == pred) {
-            tailref.Set(newNode);
+            tailref.Set(newnode);
         }
         size.Increment();
 
@@ -394,6 +396,7 @@ public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChai
     }
 
     // RemoveOccurrences
+    @Override
     public void RemoveOccurrences(Data dat) {
         if (dat == null || headref.IsNull())
             return;

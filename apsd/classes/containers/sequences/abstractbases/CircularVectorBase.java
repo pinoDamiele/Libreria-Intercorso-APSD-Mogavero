@@ -51,7 +51,7 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
     @Override
     public void Realloc(Natural newsize) {
         if (newsize == null)
-            throw new NullPointerException("Containers can't be null");
+            throw new NullPointerException("Naturals can't be null");
 
         Data tmp[] = arr;
         long tmpstart = start;
@@ -95,7 +95,7 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
             long step = num.ToLong();
             long size = Size().ToLong();
 
-            if (lpos >= size | step >= size | lpos > step && lpos - step >= size - lpos) {
+            if (lpos >= size || step >= size || lpos > step && lpos - step >= size - lpos) {
                 super.ShiftLeft(pos, num);
                 return;
             }
@@ -129,7 +129,7 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
             long step = num.ToLong();
             long size = Size().ToLong();
 
-            if (lpos >= size | step >= size - lpos | lpos >= size - lpos - step) {
+            if (lpos >= size || step >= size - lpos || lpos >= size - lpos - step) {
                 super.ShiftRight(pos, num);
                 return;
             }
